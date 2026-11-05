@@ -128,7 +128,8 @@ Every topic in this repository includes:
 * Recurrent Neural Networks (RNN)
 * Long Short-Term Memory (LSTM)
 * Gated Recurrent Units (GRU)
-* Natural Language Processing (NLP)
+* Auto Encoders (AE)
+* Variational Auto Encoders (VAE)
 
 ---
 
