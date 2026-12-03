@@ -71,25 +71,23 @@ Every topic in this repository includes:
 
 # 🛣️ Repository Roadmap
 
-## 📂 Machine Learning ✅
+# 📂 Machine Learning ✅
 
 ### 📘 Foundations
 
-* AI vs Machine Learning vs Deep Learning
-* Types of Machine Learning
-* Machine Learning Workflow
-* Dataset Terminology
-* Train/Test Split
-* Feature Scaling
-* Encoding Techniques
-* Types of Machine Learning Problems
-* Evaluation Metrics
-* Overfitting vs Underfitting
-* Bias-Variance Tradeoff
+* ✅ AI vs Machine Learning vs Deep Learning
+* ✅ Types of Machine Learning
+* ✅ Machine Learning Workflow
+* ✅ Dataset Terminology
+* ✅ Train/Test Split
+* ✅ Feature Scaling
+* ✅ Encoding Techniques
+* ✅ Types of Machine Learning Problems
+* ✅ Evaluation Metrics
+* ✅ Overfitting vs Underfitting
+* ✅ Bias-Variance Tradeoff
 
----
-
-### 📈 Supervised Learning
+### 📈 Classical Models
 
 * ✅ Linear Regression
 * ✅ Logistic Regression
@@ -97,20 +95,10 @@ Every topic in this repository includes:
 * ✅ Support Vector Machine (SVM)
 * ✅ Decision Tree
 * ✅ Naive Bayes
-
----
-
-### 🌳 Ensemble Learning
-
 * ✅ Random Forest
 * ✅ Gradient Boosting
 * ✅ XGBoost
 * ✅ LightGBM
-
----
-
-### 🔍 Unsupervised Learning
-
 * ✅ K-Means Clustering
 * ✅ DBSCAN
 * ✅ Principal Component Analysis (PCA)
@@ -118,18 +106,19 @@ Every topic in this repository includes:
 
 ---
 
-# 🧠 Deep Learning *(Coming Soon)*
+# 🧠 Deep Learning ✅
 
-* Artificial Neural Networks (ANN)
-* Backpropagation
-* Optimization Algorithms
-* Regularization Techniques
-* Convolutional Neural Networks (CNN)
-* Recurrent Neural Networks (RNN)
-* Long Short-Term Memory (LSTM)
-* Gated Recurrent Units (GRU)
-* Auto Encoders (AE)
-* Variational Auto Encoders (VAE)
+* ✅ Artificial Neural Networks (ANN)
+* ✅ Backpropagation
+* ✅ Optimization Algorithms
+* ✅ Regularization Techniques
+* ✅ Convolutional Neural Networks (CNN)
+* ✅ Recurrent Neural Networks (RNN)
+* ✅ Long Short-Term Memory (LSTM)
+* ✅ Gated Recurrent Units (GRU)
+* ✅ Encoder-Decoder Architecture (Seq2Seq)
+* ✅ Auto Encoders (AE)
+* ✅ Variational Auto Encoders (VAE)
 
 ---
 
@@ -197,6 +186,7 @@ AI-ML_2027/
 * Scikit-Learn
 * LightGBM
 * XGBoost
+* PyTorch
 
 ---
 
@@ -205,7 +195,7 @@ AI-ML_2027/
 ```text
 Machine Learning        ████████████████████ 100% ✅
 
-Deep Learning           ░░░░░░░░░░░░░░░░░░░░  Coming Soon
+Deep Learning           ████████████████████ 100% ✅
 
 Large Language Models   ░░░░░░░░░░░░░░░░░░░░  Coming Soon
 
