@@ -46,6 +46,25 @@ Output token vector:              (d_model, e.g., 512)
 | GPT-2, GPT-3, BERT | **GELU** | Smooth version of ReLU |
 | LLaMA, Mistral, Gemma | **SwiGLU** | Modern gated activation (better performance!) |
 
+### Worked Mathematical Example: FFN Step-by-Step
+Let's trace **one single token** with tiny numbers:
+* `d_model = 2` → expanded to `d_ff = 4` (2× here to keep it short; real models use 4×)
+* Input token: **$x = [1, 2]$**
+* Activation: **ReLU** (`max(0, z)`)
+* Biases: `b_1 = 0`, `b_2 = 0` (for simplicity)
+
+**Step 1 — Expand (`d_model = 2 → 4`):** Compute $z = W_1 x$:
+$$W_1 = \begin{bmatrix} 1 & 0 \\ 0 & 1 \\ 1 & -1 \\ -1 & 1 \end{bmatrix}, \quad x = \begin{bmatrix} 1 \\ 2 \end{bmatrix} \implies z = \begin{bmatrix} 1(1)+0(2) \\ 0(1)+1(2) \\ 1(1)-1(2) \\ -1(1)+1(2) \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \\ -1 \\ 1 \end{bmatrix}$$
+
+**Step 2 — Activate (ReLU):** Turn any negative number into `0`:
+$$h = \text{ReLU}([1,\ 2,\ -1,\ 1]) = \mathbf{[1,\ 2,\ 0,\ 1]}$$
+*(Notice how `-1` gets filtered out to `0` — that non-linearity is what gives the FFN its learning power!)*
+
+**Step 3 — Shrink back (`d_ff = 4 → d_model = 2`):** Compute $\text{FFN}(x) = W_2 h$:
+$$W_2 = \begin{bmatrix} 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & -1 \end{bmatrix}, \quad h = \begin{bmatrix} 1 \\ 2 \\ 0 \\ 1 \end{bmatrix} \implies \text{FFN}(x) = \begin{bmatrix} 1(1)+0(2)+1(0)+0(1) \\ 0(1)+1(2)+0(0)-1(1) \end{bmatrix} = \mathbf{\begin{bmatrix} 1 \\ 1 \end{bmatrix}}$$
+
+* Input shape: `(2)` → Hidden shape: `(4)` → Output shape: **`(2)`** *(matches input!)*
+
 ---
 
 ## 2. Residual / Skip Connections (`x + Sublayer(x)`)
@@ -72,6 +91,23 @@ x ────┴───► [ Attention or FFN Sublayer ] ──────�
 1. **Gradient Highway:** During backpropagation, the derivative of `x + f(x)` contains a **`+ 1`** term — gradients flow straight back to layer 1 without vanishing!
 2. **Easy Identity Learning:** If a layer doesn't help much for a token, it can simply output numbers close to `0`, and `x + 0 = x` passes through unharmed.
 3. **Shape Requirement:** Because we do `x + Sublayer(x)`, the output shape of every Attention and FFN layer **must match `x` (`d_model`)!**
+
+### Worked Mathematical Example: Forward + Backward (Gradient)
+
+Continuing with our exact numbers above:
+* **Original input:** $x = [1,\ 2]$
+* **Sublayer output (from FFN):** $\text{FFN}(x) = [1,\ 1]$
+
+**Forward pass (simple addition!):**
+$$\text{output} = x + \text{FFN}(x) = [1,\ 2] + [1,\ 1] = \mathbf{[2,\ 3]}$$
+
+**Backward pass (why gradients don't vanish!):**
+By the chain rule:
+$$\frac{\partial \text{output}}{\partial x} = \frac{\partial (x + f(x))}{\partial x} = \mathbf{1} + \frac{\partial f(x)}{\partial x}$$
+
+Suppose a deep layer's gradient is tiny: $\frac{\partial f(x)}{\partial x} = 0.01$:
+* ❌ **Without residual:** Gradient shrinks by **`× 0.01`**. Across 50 layers: $0.01^{50} \approx \mathbf{0}$ (completely dead!).
+* ✅ **With residual:** Gradient becomes **`1 + 0.01 = 1.01`** — the **`+ 1`** carries the signal cleanly all the way back to Layer 1!
 
 ---
 
