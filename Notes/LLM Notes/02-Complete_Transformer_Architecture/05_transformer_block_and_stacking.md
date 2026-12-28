@@ -101,6 +101,10 @@ Input (Embedding + Positional Encoding)
 
 > Notice: Even a massive model like **LLaMA-3 8B** is literally just **one Decoder-Only Transformer block repeated 32 times**!
 
+> **Interview-Critical Detail — Weight Tying (Embedding ↔ LM Head):**
+> * The Input Embedding matrix has shape `(vocab_size, d_model)` and the final Linear Language Modeling Head has shape `(d_model, vocab_size)` — exact transposes of each other!
+> * Many LLMs (like **GPT-2** and **T5**) **tie (share)** these two matrices so the same weights convert token IDs → vectors AND vectors → next-token logits. That saves tens to hundreds of millions of parameters (e.g., in GPT-2 Small: `50,257 × 768 ≈ 38.6M` params saved — ~30% of the entire model!).
+
 ---
 
 ## Summary Key Points

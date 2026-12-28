@@ -170,6 +170,10 @@ That new vector **`[1.89, 1.445]`** is no longer just the isolated word `"Cats"`
 | 3 | $\text{softmax}(\dots)$ | $(n, n)$ — every row sums to 1 |
 | 4 | $\text{Weights} \times V$ | $(n, d_v)$ |
 
+> **Interview-Critical Complexity Point:**
+> * Computing $QK^T$ multiplies `(n, d_k) @ (d_k, n)` → **$O(n^2 d)$ FLOPs (compute)** and stores an **`(n, n)`** score matrix → **$O(n^2)$ memory** per head!
+> * That quadratic $n^2$ growth is why doubling sequence length **4×** attention memory & compute (the core reason FlashAttention & sliding-window attention exist).
+
 ---
 
 ## Summary Key Points

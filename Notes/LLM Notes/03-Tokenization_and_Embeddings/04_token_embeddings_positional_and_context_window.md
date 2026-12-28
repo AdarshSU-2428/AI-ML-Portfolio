@@ -98,6 +98,10 @@ Conversation: [Old msg 1] [Old msg 2] | [Msg 3] [Msg 4] [Your Question] [LLM Ans
 > **Why can't every LLM have an infinite context window?**
 > Because standard Self-Attention builds an **`n × n`** score matrix! Doubling the context window **4×** the attention memory and compute! *(On Day 9, we'll learn KV cache & optimizations that make long contexts practical.)*
 
+> **Interview-Critical Impact — Tokenization Efficiency, Cost & Fairness:**
+> * APIs bill **per token** and context limits count **tokens** (not words!).
+> * If a tokenizer was trained mostly on English, **non-English text (e.g., Hindi, Arabic, regional languages)**, math, or code can split into **2–4× more tokens** for the same sentence — meaning **higher cost, slower generation, and smaller effective context window**!
+
 ---
 
 ## 4. Training a Tokenizer vs Using a Pretrained Tokenizer
