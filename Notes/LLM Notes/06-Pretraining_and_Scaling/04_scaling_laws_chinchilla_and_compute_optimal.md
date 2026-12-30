@@ -24,7 +24,7 @@ $$C \approx 6 \times N \times D$$
   * **Backward pass:** **`4`** FLOPs (~2× forward pass: gradients w.r.t. activations + weights)
   * **Total:** `2 + 4 =` **`6 × N × D` FLOPs**!
 
-**(Example: Training a `70B` model on `1.4T` tokens takes $6 \times (7\times 10^{10}) \times (1.4\times 10^{12}) \approx \mathbf{5.9 \times 10^{23}}$ FLOPs!)**()
+**(Example: Training a `70B` model on `1.4T` tokens takes $6 \times (7\times 10^{10}) \times (1.4\times 10^{12}) \approx \mathbf{5.9 \times 10^{23}}$ FLOPs!)**
 
 ---
 
